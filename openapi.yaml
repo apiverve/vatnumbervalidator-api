@@ -1,0 +1,100 @@
+openapi: 3.0.4
+info:
+  title: VAT Number Validator
+  description: >-
+    VAT Number Validator checks the format and check digits of a VAT number from
+    any EU member state, the UK, Northern Ireland (XI), Switzerland or Norway,
+    using each tax authority's published algorithm. It returns whether the
+    number is well formed, the country and a pass or fail for each check. It
+    does not check registration: a number can pass and still not be registered.
+    Paid plans add the number type, the correct check digits and EU and VIES
+    flags.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/vatnumbervalidator:
+    get:
+      summary: VAT Number Validator
+      description: Check the format and check digits of a VAT number
+      operationId: vatnumbervalidator
+      parameters:
+        - name: vat
+          in: query
+          schema:
+            type: string
+          required: true
+          description: >-
+            The VAT number with its country prefix, such as DE136695976 or
+            CHE-116.281.710 MWST. Spaces, dots, dashes and lower case are
+            accepted
+          example: IE6388047V
+        - name: country
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Two-letter country prefix to use when the number has none, such as
+            DE, EL or GR, XI, CH or NO. Ignored when the number carries its own
+            prefix, except that a mismatch is reported
+          example: DE
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  vatNumber: IE6388047V
+                  isValid: true
+                  countryCode: IE
+                  isoCountryCode: IE
+                  countryName: Ireland
+                  localNumber: 6388047V
+                  checks:
+                    country: true
+                    format: true
+                    checksum: true
+                  errors: []
+                  numberType: null
+                  expectedCheckDigits: null
+                  algorithm: weighted MOD 23 letter
+                  isEU: true
+                  inVies: true
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
