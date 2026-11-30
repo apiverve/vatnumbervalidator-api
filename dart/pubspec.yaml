@@ -1,0 +1,16 @@
+name: apiverve_vatnumbervalidator
+description: "VAT Number Validator checks the format and check digits of a VAT number from any EU member state, the UK, Northern Ireland (XI), Switzerland or Norway, using each tax authority's published algorithm. It returns whether the number is well formed, the country and a pass or fail for each check. It does not check registration: a number can pass and still not be registered. Paid plans add the number type, the correct check digits and EU and VIES flags."
+version: 1.2.7
+homepage: https://apiverve.com/marketplace/vatnumbervalidator?utm_source=dart&utm_medium=referral&utm_content=homepage
+repository: https://github.com/apiverve/vatnumbervalidator-api/tree/main/dart
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  http: ^1.1.0
+  http_parser: ^4.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0
